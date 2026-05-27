@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff Admin | Skill Grimoire</title>
+  <meta name="description" content="Skill Grimoire is an offline skill-assessment and scholarship exam platform for PU and degree students conducted through partnered colleges.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="">
+
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="Skill Grimoire home">
+      <img src="assets/images/skill-grimoire-logo.png" alt="Skill Grimoire logo" class="brand-logo">
+      <span class="brand-text"><strong>Skill Grimoire</strong><small>Build Your Skills</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" data-menu-toggle>
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" data-nav>
+      <a class="nav-link " href="index.html">Home</a>
+<a class="nav-link " href="about.html">About</a>
+<a class="nav-link " href="exam-details.html">Exam Details</a>
+<a class="nav-link " href="preparation.html">Preparation</a>
+<a class="nav-link " href="for-colleges.html">For Colleges</a>
+<a class="nav-link active" href="staff-admin.html">Staff Admin</a>
+<a class="nav-link " href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="page-hero">
+  <div class="container narrow">
+    <p class="eyebrow">Staff Admin Account</p>
+    <h1>Internal offline exam coordination dashboard.</h1>
+    <p>This front-end dashboard helps staff manage notices, college lists, CSV uploads, and scholarship ranking previews. Connect it to Supabase or Google Sheets later for live multi-user use.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container admin-shell">
+    <aside class="admin-sidebar card">
+      <h2>Staff Tools</h2>
+      <button class="admin-tab active" data-tab="notices">Notice Board</button>
+      <button class="admin-tab" data-tab="colleges">Colleges</button>
+      <button class="admin-tab" data-tab="results">Results & Ranking</button>
+      <button class="admin-tab" data-tab="downloads">Downloads</button>
+      <p class="muted small">Demo storage: browser localStorage. For public updates, use backend or Google Sheets sync.</p>
+    </aside>
+    <div class="admin-content">
+      <section class="admin-panel card active" id="notices-panel">
+        <div class="panel-header"><h2>Manage Notices</h2><button class="btn btn-secondary btn-small" data-export="notices">Export Notices CSV</button></div>
+        <form class="admin-form" id="notice-form">
+          <label>Notice Title<input name="title" required placeholder="Example: Offline exam schedule update"></label>
+          <label>Notice Message<textarea name="message" rows="3" required placeholder="Write a short update for students and colleges"></textarea></label>
+          <label>Status<select name="status"><option>Active</option><option>Draft</option><option>Expired</option></select></label>
+          <button class="btn btn-primary" type="submit">Add Notice</button>
+        </form>
+        <div class="table-scroll"><table class="info-table" id="notice-table"><thead><tr><th>Title</th><th>Message</th><th>Status</th><th>Date</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="admin-panel card" id="colleges-panel">
+        <div class="panel-header"><h2>College List</h2><button class="btn btn-secondary btn-small" data-export="colleges">Export Colleges CSV</button></div>
+        <form class="admin-form grid-form" id="college-form">
+          <label>College Name<input name="college" required></label>
+          <label>City<input name="city"></label>
+          <label>Contact Person<input name="person"></label>
+          <label>Phone<input name="phone"></label>
+          <label>Email<input name="email" type="email"></label>
+          <label>Status<select name="status"><option>Interested</option><option>Confirmed</option><option>Exam Scheduled</option><option>Completed</option></select></label>
+          <button class="btn btn-primary" type="submit">Add College</button>
+        </form>
+        <div class="table-scroll"><table class="info-table" id="college-table"><thead><tr><th>College</th><th>City</th><th>Contact</th><th>Phone</th><th>Email</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="admin-panel card" id="results-panel">
+        <div class="panel-header"><h2>Results & Scholarship Ranking</h2><button class="btn btn-secondary btn-small" id="download-winners">Export Winners CSV</button></div>
+        <p>Upload a CSV with these columns: <strong>Student Name, College Name, Category, Year, Exam Category, Marks</strong>.</p>
+        <input type="file" id="results-file" accept=".csv" class="file-input">
+        <div class="ranking-summary" id="ranking-summary"></div>
+        <div class="table-scroll"><table class="info-table" id="winners-table"><thead><tr><th>Student</th><th>College</th><th>Category</th><th>Year</th><th>Exam</th><th>Marks</th><th>Rank</th><th>Scholarship</th></tr></thead><tbody></tbody></table></div>
+      </section>
+
+      <section class="admin-panel card" id="downloads-panel">
+        <h2>Templates & files</h2>
+        <div class="download-grid">
+          <a class="download-card" href="data/skill-grimoire-college-template.xlsx" download><strong>College Excel Template</strong><span>Colleges, students, results, scholarships, notices</span></a>
+          <a class="download-card" href="for-colleges.html"><strong>College Process Page</strong><span>Public explanation for partner colleges</span></a>
+          <a class="download-card" href="exam-details.html#scholarship-breakup"><strong>Scholarship Rules</strong><span>Degree and PU scholarship details</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <a class="brand footer-brand" href="index.html">
+        <img src="assets/images/skill-grimoire-logo.png" alt="Skill Grimoire logo" class="brand-logo">
+        <span class="brand-text"><strong>Skill Grimoire</strong><small>Build Your Skills</small></span>
+      </a>
+      <p class="muted">Offline skill-assessment and scholarship exams conducted through partnered colleges.</p>
+      <p class="muted small">Official email: <a href="mailto:skillgrimoire.edu@gmail.com">skillgrimoire.edu@gmail.com</a></p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <div class="footer-links"><a href="index.html">Home</a><a href="about.html">About</a><a href="exam-details.html">Exam Details</a><a href="preparation.html">Preparation</a><a href="for-colleges.html">For Colleges</a></div>
+    </div>
+    <div>
+      <h3>Legal</h3>
+      <div class="footer-links">
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms & Conditions</a>
+        <a href="disclaimer.html">Disclaimer</a>
+      </div>
+    </div>
+    <div>
+      <h3>Social</h3>
+      <div class="footer-links"><a href="https://www.instagram.com/skillgrimoire?igsh=azR5bmhxMGxoYjl1" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/skillgrimoire/" target="_blank" rel="noopener">LinkedIn</a><a href="https://youtube.com/@skillgrimoire?si=mkc9_kXa_88fpOhJ" target="_blank" rel="noopener">YouTube</a></div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© 2026 Skill Grimoire. All rights reserved.</p>
+    <p>Private educational initiative. No investment advice, job guarantee, or guaranteed outcome.</p>
+  </div>
+</footer>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>
